@@ -1,0 +1,36 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-xl shadow border p-6 mb-6">
+    <h2 class="text-xl font-bold mb-4">AI Resume Screener</h2>
+    
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-2">Job Description</label>
+      <textarea [(ngModel)]="jobDescription" class="w-full h-24 p-3 border rounded-lg" placeholder="Paste the Job Description here..."></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-2">Candidate Resume</label>
+      <textarea [(ngModel)]="resumeText" class="w-full h-32 p-3 border rounded-lg" placeholder="Paste the Resume text here..."></textarea>
+    </div>
+
+    <button (click)="analyzeResume()" [disabled]="loading" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-blue-300">
+      {{ loading ? 'Analyzing...' : 'Screen Resume' }}
+    </button>
+
+    <p *ngIf="error" class="text-red-500 mt-2">{{ error }}</p>
+  </div>
+
+  <div *ngIf="result" class="bg-white rounded-xl shadow border p-6">
+    <h3 class="text-lg font-bold mb-4">Screening Result</h3>
+    <div class="flex items-center mb-4">
+      <span class="text-3xl font-bold mr-4">{{ result.matchScore }}%</span>
+      <span class="text-gray-500">Match Score</span>
+    </div>
+    <p class="text-gray-700 mb-4">{{ result.summary }}</p>
+    <div>
+      <h4 class="font-semibold text-sm mb-2">Missing Skills:</h4>
+      <ul class="list-disc list-inside text-gray-600">
+        <li *ngFor="let skill of result.missingSkills">{{ skill }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
